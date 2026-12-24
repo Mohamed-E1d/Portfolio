@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#081120"/><stop offset="1" stop-color="#050b14"/></linearGradient>
+<linearGradient id="a" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#2dd4bf"/></linearGradient></defs><g transform="scale(1,0.714)">
+<rect width="800" height="700" fill="url(#g)"/>
+<circle cx="700" cy="60" r="210" fill="#38bdf8" opacity=".10"/><circle cx="60" cy="660" r="180" fill="#2dd4bf" opacity=".08"/>
+<rect x="40" y="38" width="720" height="624" rx="24" fill="#081120" stroke="#1e425f"/>
+<rect x="40" y="38" width="720" height="56" rx="24" fill="#0a1626"/><rect x="40" y="78" width="720" height="16" fill="#0a1626"/>
+<circle cx="76" cy="66" r="8" fill="#f87171"/><circle cx="104" cy="66" r="8" fill="#fbbf24"/><circle cx="132" cy="66" r="8" fill="#38bdf8"/>
+<rect x="175" y="52" width="380" height="28" rx="14" fill="#0d1c31" stroke="#16324a"/>
+<text x="70" y="150" font-family="Arial,sans-serif" font-size="42" font-weight="800" fill="url(#a)">Tammeni</text>
+<text x="72" y="188" font-family="Arial,sans-serif" font-size="21" fill="#93a9bc">Doctors · appointments · care</text>
+<path d="M95 244h90l28-38 42 68 30-30h120" fill="none" stroke="#38bdf8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><rect x="470" y="215" width="260" height="58" rx="14" fill="#38bdf8" opacity=".16"/><rect x="70" y="300" width="660" height="105" rx="16" fill="#0d1c31" stroke="#1e425f"/><circle cx="135" cy="352" r="34" fill="#38bdf8" opacity="0.4"/><rect x="195" y="328" width="220" height="16" rx="8" fill="#c9dcea"/><rect x="195" y="356" width="150" height="13" rx="6" fill="#63798c"/><rect x="560" y="330" width="135" height="44" rx="10" fill="#38bdf8"/><rect x="70" y="430" width="660" height="105" rx="16" fill="#0d1c31" stroke="#1e425f"/><circle cx="135" cy="482" r="34" fill="#38bdf8" opacity="0.5800000000000001"/><rect x="195" y="458" width="220" height="16" rx="8" fill="#c9dcea"/><rect x="195" y="486" width="150" height="13" rx="6" fill="#63798c"/><rect x="560" y="460" width="135" height="44" rx="10" fill="#38bdf8"/><rect x="70" y="560" width="660" height="105" rx="16" fill="#0d1c31" stroke="#1e425f"/><circle cx="135" cy="612" r="34" fill="#38bdf8" opacity="0.76"/><rect x="195" y="588" width="220" height="16" rx="8" fill="#c9dcea"/><rect x="195" y="616" width="150" height="13" rx="6" fill="#63798c"/><rect x="560" y="590" width="135" height="44" rx="10" fill="#38bdf8"/>
+</g></svg>
