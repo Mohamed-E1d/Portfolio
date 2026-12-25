@@ -161,9 +161,14 @@ section{padding:104px 0 8px}
 .proj p.desc{color:var(--muted);font-size:.94rem;margin-top:11px;flex:1}
 .tagrow{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .tag{font-family:var(--mono);font-size:.72rem;color:var(--muted);border:1px solid var(--line2);padding:4px 10px;border-radius:7px}
-.proj .open{margin-top:18px;font-family:var(--mono);font-size:.84rem;color:var(--teal)}
-.proj .open::after{content:" →";transition:.2s}
-.proj:hover .open::after{margin-left:4px}
+.proj-actions{display:flex;gap:8px;margin-top:18px}
+.proj-btn{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;
+  font-family:var(--mono);font-size:.78rem;font-weight:700;padding:11px 6px;border-radius:10px;
+  border:1px solid var(--line2);color:var(--text);background:rgba(13,28,49,.55);cursor:pointer;transition:.18s;text-decoration:none}
+.proj-btn:hover{border-color:var(--teal);color:var(--teal);transform:translateY(-2px)}
+.proj-btn.primary{background:linear-gradient(92deg,var(--teal2),var(--teal));color:#03211c;border-color:transparent;
+  box-shadow:0 10px 26px rgba(20,184,166,.28)}
+.proj-btn.primary:hover{color:#03211c}
 
 /* Experience timeline */
 .timeline{position:relative;margin-left:8px;padding-left:38px}
@@ -469,7 +474,8 @@ const PROJECTS = [
     ],
     tags:["Next.js App Router","TypeScript","Tailwind CSS","shadcn/ui","TanStack Query","Zustand","next-intl","Vitest","Playwright","Vercel"],
     note:"Status: front end complete and live, currently running on mock data (MSW) while the real API integration is in progress.",
-    links:[{label:"Live demo ↗", href:"https://rabta-frontend.vercel.app", primary:true}]
+    live:"https://rabta-frontend.vercel.app",
+    github:"https://github.com/Mohamed-E1d/GraduationProject-Raptaa"
   },
   {
     id:"freshcart",
@@ -486,7 +492,8 @@ const PROJECTS = [
       "Arabic support and a fully responsive interface focused on performance and user experience."
     ],
     tags:["Next.js","TypeScript","Tailwind CSS","Redux Toolkit","React Hook Form","Zod","Axios"],
-    links:[{label:"Live site ↗", href:"https://fresh-cart-gilt-gamma.vercel.app", primary:true},{label:"GitHub ↗", href:"https://github.com/Mohamed-E1d/FreshCart"}]
+    live:"https://fresh-cart-gilt-gamma.vercel.app",
+    github:"https://github.com/Mohamed-E1d/FreshCart"
   },
   {
     id:"tammeni",
@@ -503,7 +510,8 @@ const PROJECTS = [
       "REST API with Node.js and Express, data layer on MongoDB."
     ],
     tags:["Angular","Node.js","Express.js","MongoDB","JWT","RBAC","PWA"],
-    links:[{label:"Live site ↗", href:"https://tammeni-nu.vercel.app", primary:true}]
+    live:"https://tammeni-nu.vercel.app",
+    github:"https://github.com/Mohamed-E1d/Tammeni"
   }
 ];
 
@@ -517,8 +525,11 @@ grid.innerHTML = PROJECTS.map(p => `
       <p class="role">${p.role}</p>
       <p class="desc">${p.desc}</p>
       <div class="tagrow">${p.tags.slice(0,4).map(t => `<span class="tag">${t}</span>`).join("")}</div>
-      ${p.links.length ? `<p class="open">${p.links.map(l => `<a href="${l.href}" target="_blank" rel="noopener" style="color:var(--teal);text-decoration:none">${l.label}</a>`).join(" · ")}</p>` : ""}
-      <p class="open">View details</p>
+      <div class="proj-actions">
+        <a class="proj-btn primary" href="${p.live}" target="_blank" rel="noopener">Live site ↗</a>
+        <a class="proj-btn" href="${p.github}" target="_blank" rel="noopener">GitHub ↗</a>
+        <button class="proj-btn" type="button" data-details="${p.id}">Details</button>
+      </div>
     </div>
   </article>`).join("");
 
@@ -551,8 +562,9 @@ function openModal(id){
   const note = document.getElementById("modalNote");
   note.style.display = p.note ? "block" : "none";
   note.textContent = p.note || "";
-  document.getElementById("modalLinks").innerHTML = p.links.map(l =>
-    `<a class="btn ${l.primary ? "btn-teal" : "btn-ghost"}" href="${l.href}" target="_blank" rel="noopener">${l.label}</a>`).join("");
+  document.getElementById("modalLinks").innerHTML =
+    `<a class="btn btn-teal" href="${p.live}" target="_blank" rel="noopener">Live site ↗</a>
+     <a class="btn btn-ghost" href="${p.github}" target="_blank" rel="noopener">GitHub ↗</a>`;
   backdrop.classList.add("open");
   document.body.style.overflow = "hidden";
 }
@@ -562,10 +574,13 @@ function closeModal(){
 }
 grid.addEventListener("click", e => {
   if(e.target.closest("a")) return;
+  const detailsBtn = e.target.closest("[data-details]");
+  if(detailsBtn){ openModal(detailsBtn.dataset.details); return; }
   const card = e.target.closest(".proj");
   if(card) openModal(card.dataset.id);
 });
 grid.addEventListener("keydown", e => {
+  if(e.target.closest("a, button")) return;
   const card = e.target.closest(".proj");
   if(card && (e.key === "Enter" || e.key === " ")){ e.preventDefault(); openModal(card.dataset.id); }
 });
